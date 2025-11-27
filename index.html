@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профилактика неинфекционных заболеваний (НИЗ) | Интерактивный урок</title>
+    <style>
+        :root {
+            --primary: #005bbb;
+            --accent: #ffb703;
+            --success: #06d6a0;
+            --danger: #e63946;
+            --background: #f8f9fa;
+            --text: #333333;
+            --secondary: #6c757d;
+            --touch-target: 44px;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 20px;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .timer-container {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer {
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .progress-step {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-height: 90px;
+            justify-content: center;
+        }
+
+        .progress-step.active {
+            border: 2px solid var(--primary);
+            background-color: rgba(0, 91, 187, 0.1);
+        }
+
+        .progress-step.completed {
+            background-color: rgba(6, 214, 160, 0.2);
+            border: 2px solid var(--success);
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .progress-step.active .step-number {
+            background-color: var(--primary);
+        }
+
+        .progress-step.completed .step-number {
+            background-color: var(--success);
+        }
+
+        .step-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .tasks-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .task-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+        }
+
+        .task-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .task-icon {
+            font-size: 1.5rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option {
+            background-color: var(--background);
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: var(--touch-target);
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background-color: rgba(0, 91, 187, 0.05);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background-color: rgba(0, 91, 187, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background-color: rgba(6, 214, 160, 0.2);
+        }
+
+        .option.incorrect {
+            border-color: var(--danger);
+            background-color: rgba(230, 57, 70, 0.1);
+        }
+
+        .option input {
+            margin: 0;
+        }
+
+        .matching-container-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .matching-pair {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .matching-question {
+            font-weight: bold;
+            padding: 10px;
+            background-color: var(--background);
+            border-radius: 8px;
+        }
+
+        .matching-select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+            min-height: var(--touch-target);
+        }
+
+        .ordering-container-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ordering-item-mobile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background-color: var(--background);
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+
+        .ordering-number {
+            background-color: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .ordering-text {
+            flex-grow: 1;
+        }
+
+        .ordering-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .ordering-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .ordering-btn:not(:disabled):hover {
+            background-color: var(--primary);
+        }
+
+        .ordering-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .blank-input {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            min-height: var(--touch-target);
+            width: 150px;
+        }
+
+        .blank-container {
+            margin: 15px 0;
+        }
+
+        .classification-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .category {
+            background-color: var(--background);
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 150px;
+        }
+
+        .category-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .classification-item {
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            min-height: var(--touch-target);
+            display: flex;
+            align-items: center;
+        }
+
+        .classification-item:hover {
+            border-color: var(--primary);
+        }
+
+        .classification-item.selected {
+            border-color: var(--primary);
+            background-color: rgba(0, 91, 187, 0.1);
+        }
+
+        .classification-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: var(--touch-target);
+        }
+
+        .btn-nav:hover {
+            background-color: #004a9e;
+            transform: translateY(-2px);
+        }
+
+        .btn-nav:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .score-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .progress-ring {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .retry-btn {
+            background-color: var(--accent);
+            color: var(--text);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            min-height: var(--touch-target);
+            margin-top: 15px;
+        }
+
+        .retry-btn:hover {
+            background-color: #e6a500;
+        }
+
+        .task-feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .task-feedback.correct {
+            background-color: rgba(6, 214, 160, 0.2);
+            border: 1px solid var(--success);
+            color: #035e46;
+        }
+
+        .task-feedback.incorrect {
+            background-color: rgba(230, 57, 70, 0.1);
+            border: 1px solid var(--danger);
+            color: #8a2530;
+        }
+
+        /* Мобильная оптимизация */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .progress-bar {
+                grid-template-columns: 1fr;
+            }
+            
+            .tasks-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .timer {
+                font-size: 1.5rem;
+                padding: 8px 16px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn-nav {
+                width: 100%;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+                line-height: 1.3;
+            }
+            
+            h3 {
+                font-size: 1.3rem;
+            }
+            
+            p, li {
+                font-size: 16px;
+                line-height: 1.5;
+            }
+            
+            .option {
+                padding: 18px 15px;
+                min-height: 52px;
+                font-size: 16px;
+            }
+            
+            .blank-input {
+                width: 120px;
+                padding: 8px 12px;
+                font-size: 16px;
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .card {
+                padding: 16px;
+            }
+            
+            .task-container {
+                padding: 16px;
+            }
+            
+            .option {
+                padding: 15px 12px;
+            }
+            
+            .timer-container {
+                position: static;
+                margin: 10px auto;
+                width: fit-content;
+            }
+        }
+
+        @media (max-width: 768px) and (orientation: landscape) {
+            .header {
+                padding: 10px 15px;
+            }
+            
+            .progress-bar {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .progress-step .step-name {
+                display: none;
+            }
+        }
+
+        /* Улучшения для очень маленьких экранов */
+        @media (max-width: 360px) {
+            .container {
+                padding: 0 8px;
+            }
+            
+            .card, .task-container {
+                padding: 12px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Предотвращение масштабирования при фокусе на iOS */
+        @supports (-webkit-touch-callout: none) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">⚕️</span>
+                    <span>Профилактика НИЗ</span>
+                </div>
+                <div class="timer-container">
+                    <span>⏱️</span>
+                    <span class="timer" id="timer">10:00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-step active" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-name">Введение</div>
+            </div>
+            <div class="progress-step" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-name">Теория</div>
+            </div>
+            <div class="progress-step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-name">Задания</div>
+            </div>
+            <div class="progress-step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-name">Результаты</div>
+            </div>
+        </div>
+
+        <div class="stages">
+            <!-- Этап 1: Введение -->
+            <div class="card stage-card" id="stage1">
+                <h1>🎯 Профилактика неинфекционных заболеваний (НИЗ)</h1>
+                <p>Добро пожаловать на интерактивный урок по профилактике неинфекционных заболеваний! На этом занятии вы узнаете:</p>
+                <ul>
+                    <li>Что такое неинфекционные заболевания и почему они опасны</li>
+                    <li>Основные факторы риска развития НИЗ</li>
+                    <li>Способы профилактики и здорового образа жизни</li>
+                    <li>Как применять эти знания в повседневной жизни</li>
+                </ul>
+                <p>Урок состоит из 4 этапов и займет около 10 минут. В конце вас ждут интерактивные задания для проверки знаний.</p>
+                <div class="navigation">
+                    <button class="btn-nav" id="nextToStage2">
+                        Далее <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Этап 2: Теория -->
+            <div class="card stage-card" id="stage2" style="display: none;">
+                <h2>💥 Что такое неинфекционные заболевания (НИЗ)?</h2>
+                <p><strong>Неинфекционные заболевания (НИЗ)</strong> — это хронические болезни, которые <strong>не передаются</strong> от человека к человеку. Они развиваются медленно и являются основной причиной смертности в мире.</p>
+                
+                <h3>Основные виды НИЗ:</h3>
+                <ul>
+                    <li>💔 <strong>Сердечно-сосудистые заболевания</strong> (инфаркт, инсульт, гипертония)</li>
+                    <li>🦠 <strong>Онкологические заболевания</strong> (рак)</li>
+                    <li>🫁 <strong>Хронические респираторные заболевания</strong> (ХОБЛ, астма)</li>
+                    <li>🩸 <strong>Сахарный диабет</strong></li>
+                </ul>
+                
+                <h3>📊 Статистика НИЗ:</h3>
+                <p>На долю НИЗ приходится около <strong>71%</strong> всех смертей в мире (данные ВОЗ). В России - <strong>67,6%</strong> смертей.</p>
+                
+                <h3>🛑 Основные факторы риска:</h3>
+                <ul>
+                    <li>🚬 <strong>Употребление табака</strong> (включая пассивное курение)</li>
+                    <li>🍔 <strong>Неправильное питание</strong> (много соли, сахара, жиров; мало фруктов и овощей)</li>
+                    <li>🍷 <strong>Вредное употребление алкоголя</strong></li>
+                    <li>🛋️ <strong>Низкая физическая активность (гиподинамия)</strong></li>
+                </ul>
+                
+                <div class="navigation">
+                    <button class="btn-nav" id="prevToStage1">
+                        <span>←</span> Назад
+                    </button>
+                    <button class="btn-nav" id="nextToStage3">
+                        Далее <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Этап 3: Задания -->
+            <div class="stage-card" id="stage3" style="display: none;">
+                <div class="tasks-header">
+                    <h2>🧩 Проверь свои знания</h2>
+                    <div class="task-counter">Задание <span id="currentTask">1</span> из <span id="totalTasks">6</span></div>
+                </div>
+
+                <!-- Задание 1: Одиночный выбор -->
+                <div class="task-container task" id="task1">
+                    <div class="task-title">
+                        <span class="task-icon">❓</span>
+                        <h3>Какой процент смертей в мире приходится на НИЗ?</h3>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option" data-task="1" data-option="0">
+                            <input type="radio" name="task1" id="task1-option0">
+                            <label for="task1-option0">Около 50%</label>
+                        </div>
+                        <div class="option" data-task="1" data-option="1">
+                            <input type="radio" name="task1" id="task1-option1">
+                            <label for="task1-option1">Около 71%</label>
+                        </div>
+                        <div class="option" data-task="1" data-option="2">
+                            <input type="radio" name="task1" id="task1-option2">
+                            <label for="task1-option2">Около 35%</label>
+                        </div>
+                        <div class="option" data-task="1" data-option="3">
+                            <input type="radio" name="task1" id="task1-option3">
+                            <label for="task1-option3">Около 90%</label>
+                        </div>
+                    </div>
+                    <div class="task-feedback" id="feedback1"></div>
+                </div>
+
+                <!-- Задание 2: Множественный выбор -->
+                <div class="task-container task" id="task2" style="display: none;">
+                    <div class="task-title">
+                        <span class="task-icon">❓</span>
+                        <h3>Какие из перечисленных заболеваний относятся к НИЗ? (Выберите все верные варианты)</h3>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option" data-task="2" data-option="0">
+                            <input type="checkbox" name="task2" id="task2-option0">
+                            <label for="task2-option0">Инфаркт миокарда</label>
+                        </div>
+                        <div class="option" data-task="2" data-option="1">
+                            <input type="checkbox" name="task2" id="task2-option1">
+                            <label for="task2-option1">Сахарный диабет</label>
+                        </div>
+                        <div class="option" data-task="2" data-option="2">
+                            <input type="checkbox" name="task2" id="task2-option2">
+                            <label for="task2-option2">Грипп</label>
+                        </div>
+                        <div class="option" data-task="2" data-option="3">
+                            <input type="checkbox" name="task2" id="task2-option3">
+                            <label for="task2-option3">Рак легких</label>
+                        </div>
+                    </div>
+                    <div class="task-feedback" id="feedback2"></div>
+                </div>
+
+                <!-- Задание 3: Сопоставление (мобильная версия) -->
+                <div class="task-container task" id="task3" style="display: none;">
+                    <div class="task-title">
+                        <span class="task-icon">❓</span>
+                        <h3>Установите соответствие между заболеванием и способом профилактики:</h3>
+                    </div>
+                    <div class="matching-container-mobile">
+                        <div class="matching-pair">
+                            <div class="matching-question">Сердечно-сосудистые заболевания</div>
+                            <select class="matching-select" data-task="3" data-pair="0">
+                                <option value="">-- Выберите соответствие --</option>
+                                <option value="0">Регулярная физическая активность</option>
+                                <option value="1">Отказ от курения</option>
+                                <option value="2">Снижение потребления соли</option>
+                            </select>
+                        </div>
+                        <div class="matching-pair">
+                            <div class="matching-question">Сахарный диабет</div>
+                            <select class="matching-select" data-task="3" data-pair="1">
+                                <option value="">-- Выберите соответствие --</option>
+                                <option value="0">Регулярная физическая активность</option>
+                                <option value="1">Отказ от курения</option>
+                                <option value="2">Снижение потребления соли</option>
+                            </select>
+                        </div>
+                        <div class="matching-pair">
+                            <div class="matching-question">Рак легких</div>
+                            <select class="matching-select" data-task="3" data-pair="2">
+                                <option value="">-- Выберите соответствие --</option>
+                                <option value="0">Регулярная физическая активность</option>
+                                <option value="1">Отказ от курения</option>
+                                <option value="2">Снижение потребления соли</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="task-feedback" id="feedback3"></div>
+                </div>
+
+                <!-- Задание 4: Упорядочивание (мобильная версия) -->
+                <div class="task-container task" id="task4" style="display: none;">
+                    <div class="task-title">
+                        <span class="task-icon">❓</span>
+                        <h3>Расставьте в правильном порядке этапы формирования здорового образа жизни:</h3>
+                    </div>
+                    <div class="ordering-container-mobile">
+                        <div class="ordering-item-mobile" data-item="0">
+                            <div class="ordering-number">1</div>
+                            <div class="ordering-text">Осознание необходимости изменений</div>
+                            <div class="ordering-buttons">
+                                <button class="ordering-btn up-btn" disabled>↑</button>
+                                <button class="ordering-btn down-btn">↓</button>
+                            </div>
+                        </div>
+                        <div class="ordering-item-mobile" data-item="1">
+                            <div class="ordering-number">2</div>
+                            <div class="ordering-text">Постановка конкретных целей</div>
+                            <div class="ordering-buttons">
+                                <button class="ordering-btn up-btn">↑</button>
+                                <button class="ordering-btn down-btn">↓</button>
+                            </div>
+                        </div>
+                        <div class="ordering-item-mobile" data-item="2">
+                            <div class="ordering-number">3</div>
+                            <div class="ordering-text">Постепенное внедрение новых привычек</div>
+                            <div class="ordering-buttons">
+                                <button class="ordering-btn up-btn">↑</button>
+                                <button class="ordering-btn down-btn">↓</button>
+                            </div>
+                        </div>
+                        <div class="ordering-item-mobile" data-item="3">
+                            <div class="ordering-number">4</div>
+                            <div class="ordering-text">Регулярный мониторинг и коррекция</div>
+                            <div class="ordering-buttons">
+                                <button class="ordering-btn up-btn">↑</button>
+                                <button class="ordering-btn down-btn" disabled>↓</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="task-feedback" id="feedback4"></div>
+                </div>
+
+                <!-- Задание 5: Заполнение пропусков -->
+                <div class="task-container task" id="task5" style="display: none;">
+                    <div class="task-title">
+                        <span class="task-icon">❓</span>
+                        <h3>Заполните пропуски в тексте:</h3>
+                    </div>
+                    <div class="blank-container">
+                        <p>Для профилактики НИЗ ВОЗ рекомендует не менее 
+                        <input type="text" class="blank-input" id="blank1" placeholder="..."> 
+                        минут умеренной физической активности в неделю и ограничение потребления соли до 
+                        <input type="text" class="blank-input" id="blank2" placeholder="..."> 
+                        грамм в день.</p>
+                    </div>
+                    <div class="task-feedback" id="feedback5"></div>
+                </div>
+
+                <!-- Задание 6: Классификация -->
+                <div class="task-container task" id="task6" style="display: none;">
+                    <div class="task-title">
+                        <span class="task-icon">❓</span>
+                        <h3>Распределите факторы по категориям:</h3>
+                    </div>
+                    <div class="classification-container">
+                        <div class="category">
+                            <div class="category-title">Факторы риска НИЗ</div>
+                            <div id="risk-category"></div>
+                        </div>
+                        <div class="category">
+                            <div class="category-title">Меры профилактики НИЗ</div>
+                            <div id="prevention-category"></div>
+                        </div>
+                    </div>
+                    <div class="classification-items">
+                        <div class="classification-item" data-item="0">Курение</div>
+                        <div class="classification-item" data-item="1">Регулярные физические нагрузки</div>
+                        <div class="classification-item" data-item="2">Злоупотребление алкоголем</div>
+                        <div class="classification-item" data-item="3">Сбалансированное питание</div>
+                    </div>
+                    <div class="task-feedback" id="feedback6"></div>
+                </div>
+
+                <div class="navigation">
+                    <button class="btn-nav" id="prevToStage2">
+                        <span>←</span> Назад
+                    </button>
+                    <button class="btn-nav" id="checkTaskBtn">
+                        Проверить
+                    </button>
+                    <button class="btn-nav" id="nextTaskBtn" style="display: none;">
+                        Следующее задание <span>→</span>
+                    </button>
+                    <button class="btn-nav" id="showResultsBtn" style="display: none;">
+                        Посмотреть результаты <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Этап 4: Результаты -->
+            <div class="card stage-card" id="stage4" style="display: none;">
+                <div class="results-container">
+                    <h2>🎉 Результаты урока</h2>
+                    <div class="score-display" id="finalScore">0%</div>
+                    <div class="progress-ring">
+                        <svg width="150" height="150" viewBox="0 0 150 150">
+                            <circle cx="75" cy="75" r="65" stroke="#e0e0e0" stroke-width="10" fill="none"></circle>
+                            <circle cx="75" cy="75" r="65" stroke="#005bbb" stroke-width="10" fill="none" 
+                                    stroke-dasharray="408.4" stroke-dashoffset="408.4" id="progressCircle">
+                            </circle>
+                            <text x="75" y="80" text-anchor="middle" font-size="24" font-weight="bold" fill="#005bbb" id="progressText">0%</text>
+                        </svg>
+                    </div>
+                    <p id="resultMessage">Вы успешно завершили урок по профилактике НИЗ!</p>
+                    <p>Помните: ваше здоровье - в ваших руках. Применяйте полученные знания в повседневной жизни!</p>
+                    <button class="retry-btn" id="retryBtn">
+                        🔄 Пройти урок еще раз
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class InteractiveLesson {
+            constructor() {
+                this.currentStage = 1;
+                this.maxCompletedStage = 1;
+                this.timerValue = 600; // 10 минут в секундах
+                this.timerInterval = null;
+                this.taskResults = {};
+                this.playerScore = 0;
+                this.lessonInitialized = false;
+                this.currentTask = 1;
+                this.totalTasks = 6;
+                this.isMobileDevice = this.detectMobile();
+                this.lessonStorageKey = 'nizLessonProgress';
+                
+                this.correctAnswers = {
+                    1: [1],
+                    2: [0, 1, 3],
+                    3: {0: 0, 1: 2, 2: 1},
+                    4: [0, 1, 2, 3],
+                    5: {0: ["150"], 1: ["5"]},
+                    6: {0: [0, 2], 1: [1, 3]}
+                };
+
+                this.init();
+            }
+
+            init() {
+                if (this.lessonInitialized) return;
+                
+                this.loadProgress();
+                this.initializeEventListeners();
+                this.initializeTasks();
+                this.showCurrentStage();
+                this.updateProgressBar();
+                this.setupTouchInteractions();
+                this.startTimer();
+                
+                this.lessonInitialized = true;
+            }
+
+            detectMobile() {
+                return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            }
+
+            loadProgress() {
+                try {
+                    const savedProgress = localStorage.getItem(this.lessonStorageKey);
+                    if (savedProgress) {
+                        const progress = JSON.parse(savedProgress);
+                        this.currentStage = progress.currentStage || 1;
+                        this.maxCompletedStage = progress.maxCompletedStage || 1;
+                        this.playerScore = progress.playerScore || 0;
+                        this.taskResults = progress.taskResults || {};
+                        
+                        if (progress.timerValue && progress.timerValue > 0) {
+                            this.timerValue = progress.timerValue;
+                            this.updateTimerDisplay();
+                        }
+                    }
+                } catch (error) {
+                    console.warn('Ошибка загрузки прогресса:', error);
+                    this.resetProgress();
+                }
+            }
+
+            saveProgress() {
+                try {
+                    const progress = {
+                        currentStage: this.currentStage,
+                        maxCompletedStage: this.maxCompletedStage,
+                        playerScore: this.playerScore,
+                        taskResults: this.taskResults,
+                        timerValue: this.timerValue,
+                        saveTime: new Date().toISOString()
+                    };
+                    localStorage.setItem(this.lessonStorageKey, JSON.stringify(progress));
+                } catch (error) {
+                    console.warn('Ошибка сохранения прогресса:', error);
+                }
+            }
+
+            resetProgress() {
+                this.currentStage = 1;
+                this.maxCompletedStage = 1;
+                this.playerScore = 0;
+                this.taskResults = {};
+                this.timerValue = 600;
+                localStorage.removeItem(this.lessonStorageKey);
+            }
+
+            initializeEventListeners() {
+                // Навигация по этапам
+                this.addSafeEventListener('nextToStage2', 'click', () => this.navigateToStage(2));
+                this.addSafeEventListener('prevToStage1', 'click', () => this.navigateToStage(1));
+                this.addSafeEventListener('nextToStage3', 'click', () => this.navigateToStage(3));
+                
+                // Навигация по заданиям
+                this.addSafeEventListener('checkTaskBtn', 'click', () => this.checkCurrentTask());
+                this.addSafeEventListener('nextTaskBtn', 'click', () => this.showNextTask());
+                this.addSafeEventListener('showResultsBtn', 'click', () => this.navigateToStage(4));
+                this.addSafeEventListener('retryBtn', 'click', () => this.restartLesson());
+                
+                // Обработчики для заданий
+                this.initializeTaskEventListeners();
+                
+                // Сохранение прогресса при закрытии страницы
+                window.addEventListener('beforeunload', () => this.saveProgress());
+            }
+
+            addSafeEventListener(elementId, event, handler) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    element.addEventListener(event, handler.bind(this));
+                } else {
+                    console.warn(`Элемент #${elementId} не найден`);
+                }
+            }
+
+            initializeTasks() {
+                this.initializeOrderingTask();
+                this.initializeClassificationTask();
+                this.optimizeMobileInputs();
+                this.restoreTaskStates();
+            }
+
+            initializeTaskEventListeners() {
+                // Одиночный и множественный выбор
+                document.querySelectorAll('.option').forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        const taskId = parseInt(option.getAttribute('data-task'));
+                        const optionId = parseInt(option.getAttribute('data-option'));
+                        
+                        if (taskId === 1) {
+                            // Одиночный выбор
+                            document.querySelectorAll(`.option[data-task="1"]`).forEach(opt => {
+                                opt.classList.remove('selected');
+                            });
+                            option.classList.add('selected');
+                            this.taskResults[1] = [optionId];
+                        } else if (taskId === 2) {
+                            // Множественный выбор
+                            option.classList.toggle('selected');
+                            const selectedOptions = Array.from(document.querySelectorAll('.option[data-task="2"].selected'))
+                                .map(opt => parseInt(opt.getAttribute('data-option')));
+                            this.taskResults[2] = selectedOptions;
+                        }
+                        
+                        this.saveProgress();
+                    });
+                });
+                
+                // Сопоставление
+                document.querySelectorAll('.matching-select').forEach(select => {
+                    select.addEventListener('change', (e) => {
+                        const taskId = parseInt(select.getAttribute('data-task'));
+                        const pairId = parseInt(select.getAttribute('data-pair'));
+                        const selectedValue = select.value === '' ? null : parseInt(select.value);
+                        
+                        if (!this.taskResults[taskId]) {
+                            this.taskResults[taskId] = {};
+                        }
+                        
+                        this.taskResults[taskId][pairId] = selectedValue;
+                        this.saveProgress();
+                    });
+                });
+                
+                // Заполнение пропусков
+                document.querySelectorAll('.blank-input').forEach(input => {
+                    input.addEventListener('input', (e) => {
+                        const taskId = 5;
+                        const blankId = input.id === 'blank1' ? 0 : 1;
+                        const value = input.value.trim();
+                        
+                        if (!this.taskResults[taskId]) {
+                            this.taskResults[taskId] = {};
+                        }
+                        
+                        this.taskResults[taskId][blankId] = [value];
+                        this.saveProgress();
+                    });
+                });
+            }
+
+            initializeOrderingTask() {
+                document.querySelectorAll('.ordering-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const itemElement = btn.closest('.ordering-item-mobile');
+                        const container = itemElement.parentElement;
+                        const items = Array.from(container.children);
+                        const currentIndex = items.indexOf(itemElement);
+                        
+                        if (btn.classList.contains('up-btn') && currentIndex > 0) {
+                            container.insertBefore(itemElement, items[currentIndex - 1]);
+                        } else if (btn.classList.contains('down-btn') && currentIndex < items.length - 1) {
+                            container.insertBefore(items[currentIndex + 1], itemElement);
+                        }
+                        
+                        this.updateOrderingNumbers(container);
+                        this.saveOrderingResult(container);
+                    });
+                });
+            }
+
+            updateOrderingNumbers(container) {
+                const items = Array.from(container.children);
+                items.forEach((item, index) => {
+                    const numberElement = item.querySelector('.ordering-number');
+                    numberElement.textContent = index + 1;
+                    
+                    const upBtn = item.querySelector('.up-btn');
+                    const downBtn = item.querySelector('.down-btn');
+                    
+                    upBtn.disabled = index === 0;
+                    downBtn.disabled = index === items.length - 1;
+                });
+            }
+
+            saveOrderingResult(container) {
+                const items = Array.from(container.children);
+                const order = items.map(item => parseInt(item.getAttribute('data-item')));
+                this.taskResults[4] = order;
+                this.saveProgress();
+            }
+
+            initializeClassificationTask() {
+                const classificationItems = document.querySelectorAll('.classification-item');
+                const riskCategory = document.getElementById('risk-category');
+                const preventionCategory = document.getElementById('prevention-category');
+                
+                classificationItems.forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        if (item.parentElement === riskCategory || item.parentElement === preventionCategory) {
+                            document.querySelector('.classification-items').appendChild(item);
+                        } else {
+                            riskCategory.appendChild(item);
+                        }
+                        
+                        this.saveClassificationResult();
+                    });
+                });
+            }
+
+            saveClassificationResult() {
+                const riskItems = Array.from(document.getElementById('risk-category').children);
+                const preventionItems = Array.from(document.getElementById('prevention-category').children);
+                
+                const riskIds = riskItems.map(item => parseInt(item.getAttribute('data-item')));
+                const preventionIds = preventionItems.map(item => parseInt(item.getAttribute('data-item')));
+                
+                this.taskResults[6] = {
+                    0: riskIds,
+                    1: preventionIds
+                };
+                
+                this.saveProgress();
+            }
+
+            restoreTaskStates() {
+                // Восстановление состояния заданий
+                for (const [taskId, answer] of Object.entries(this.taskResults)) {
+                    this.restoreTaskState(parseInt(taskId), answer);
+                }
+            }
+
+            restoreTaskState(taskId, answer) {
+                switch(taskId) {
+                    case 1:
+                        // Одиночный выбор
+                        if (answer && answer[0] !== undefined) {
+                            const option = document.querySelector(`.option[data-task="1"][data-option="${answer[0]}"]`);
+                            if (option) option.classList.add('selected');
+                        }
+                        break;
+                    case 2:
+                        // Множественный выбор
+                        if (Array.isArray(answer)) {
+                            answer.forEach(optId => {
+                                const option = document.querySelector(`.option[data-task="2"][data-option="${optId}"]`);
+                                if (option) option.classList.add('selected');
+                            });
+                        }
+                        break;
+                    case 3:
+                        // Сопоставление
+                        if (answer) {
+                            Object.entries(answer).forEach(([pairId, value]) => {
+                                const select = document.querySelector(`.matching-select[data-task="3"][data-pair="${pairId}"]`);
+                                if (select && value !== null) select.value = value;
+                            });
+                        }
+                        break;
+                    case 4:
+                        // Упорядочивание
+                        if (Array.isArray(answer)) {
+                            const container = document.querySelector('.ordering-container-mobile');
+                            const items = Array.from(container.children);
+                            
+                            // Создаем новую последовательность на основе сохраненного порядка
+                            const newOrder = answer.map(itemId => 
+                                items.find(item => parseInt(item.getAttribute('data-item')) === itemId)
+                            ).filter(item => item);
+                            
+                            // Очищаем контейнер и добавляем элементы в правильном порядке
+                            container.innerHTML = '';
+                            newOrder.forEach(item => container.appendChild(item));
+                            this.updateOrderingNumbers(container);
+                        }
+                        break;
+                    case 5:
+                        // Заполнение пропусков
+                        if (answer) {
+                            if (answer[0]) document.getElementById('blank1').value = answer[0][0] || '';
+                            if (answer[1]) document.getElementById('blank2').value = answer[1][0] || '';
+                        }
+                        break;
+                    case 6:
+                        // Классификация
+                        if (answer) {
+                            const riskCategory = document.getElementById('risk-category');
+                            const preventionCategory = document.getElementById('prevention-category');
+                            const allItems = document.querySelectorAll('.classification-item');
+                            
+                            // Очищаем категории
+                            riskCategory.innerHTML = '<div class="category-title">Факторы риска НИЗ</div>';
+                            preventionCategory.innerHTML = '<div class="category-title">Меры профилактики НИЗ</div>';
+                            
+                            // Распределяем элементы по категориям
+                            allItems.forEach(item => {
+                                const itemId = parseInt(item.getAttribute('data-item'));
+                                if (answer[0] && answer[0].includes(itemId)) {
+                                    riskCategory.appendChild(item);
+                                } else if (answer[1] && answer[1].includes(itemId)) {
+                                    preventionCategory.appendChild(item);
+                                }
+                            });
+                        }
+                        break;
+                }
+            }
+
+            optimizeMobileInputs() {
+                document.querySelectorAll('.blank-input').forEach(input => {
+                    input.setAttribute('autocorrect', 'off');
+                    input.setAttribute('autocapitalize', 'none');
+                    input.setAttribute('spellcheck', 'false');
+                });
+                
+                document.querySelectorAll('select').forEach(select => {
+                    select.style.fontSize = '16px';
+                });
+            }
+
+            setupTouchInteractions() {
+                const navButtons = document.querySelectorAll('.btn-nav');
+                
+                navButtons.forEach(btn => {
+                    btn.addEventListener('touchstart', function() {
+                        this.style.transform = 'scale(0.95)';
+                    });
+                    
+                    btn.addEventListener('touchend', function() {
+                        this.style.transform = 'scale(1)';
+                    });
+                });
+            }
+
+            navigateToStage(stage) {
+                // Скрыть все этапы
+                document.querySelectorAll('.stage-card').forEach(card => {
+                    card.style.display = 'none';
+                });
+                
+                // Показать выбранный этап
+                const stageElement = document.getElementById(`stage${stage}`);
+                if (stageElement) {
+                    stageElement.style.display = 'block';
+                }
+                
+                // Обновить текущий этап
+                this.currentStage = stage;
+                if (stage > this.maxCompletedStage) {
+                    this.maxCompletedStage = stage;
+                }
+                
+                // Особые действия для определенных этапов
+                if (stage === 3) {
+                    this.showTask(1);
+                } else if (stage === 4) {
+                    this.calculateFinalScore();
+                }
+                
+                this.updateProgressBar();
+                this.saveProgress();
+            }
+
+            showCurrentStage() {
+                this.navigateToStage(this.currentStage);
+            }
+
+            updateProgressBar() {
+                for (let i = 1; i <= 4; i++) {
+                    const step = document.getElementById(`step${i}`);
+                    if (step) {
+                        step.classList.remove('active', 'completed');
+                        
+                        if (i === this.currentStage) {
+                            step.classList.add('active');
+                        } else if (i < this.currentStage) {
+                            step.classList.add('completed');
+                        }
+                    }
+                }
+            }
+
+            startTimer() {
+                if (this.timerInterval) {
+                    clearInterval(this.timerInterval);
+                }
+                
+                this.timerInterval = setInterval(() => {
+                    if (this.timerValue <= 0) {
+                        clearInterval(this.timerInterval);
+                        if (this.currentStage !== 4) {
+                            this.navigateToStage(4);
+                        }
+                        return;
+                    }
+                    
+                    this.timerValue--;
+                    this.updateTimerDisplay();
+                    
+                    // Сохраняем прогресс каждые 5 секунд
+                    if (this.timerValue % 5 === 0) {
+                        this.saveProgress();
+                    }
+                }, 1000);
+            }
+
+            updateTimerDisplay() {
+                const minutes = Math.floor(this.timerValue / 60);
+                const seconds = this.timerValue % 60;
+                const timerElement = document.getElementById('timer');
+                if (timerElement) {
+                    timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                }
+            }
+
+            showTask(taskNumber) {
+                // Скрыть все задания
+                document.querySelectorAll('.task').forEach(task => {
+                    task.style.display = 'none';
+                });
+                
+                // Показать выбранное задание
+                const taskElement = document.getElementById(`task${taskNumber}`);
+                if (taskElement) {
+                    taskElement.style.display = 'block';
+                }
+                
+                // Обновить счетчик заданий
+                const currentTaskElement = document.getElementById('currentTask');
+                const totalTasksElement = document.getElementById('totalTasks');
+                if (currentTaskElement) currentTaskElement.textContent = taskNumber;
+                if (totalTasksElement) totalTasksElement.textContent = this.totalTasks;
+                
+                // Обновить состояние кнопок навигации
+                this.updateTaskNavigation(taskNumber);
+                
+                this.currentTask = taskNumber;
+            }
+
+            updateTaskNavigation(taskNumber) {
+                const checkBtn = document.getElementById('checkTaskBtn');
+                const nextTaskBtn = document.getElementById('nextTaskBtn');
+                const showResultsBtn = document.getElementById('showResultsBtn');
+                
+                if (!checkBtn || !nextTaskBtn || !showResultsBtn) return;
+                
+                // Сбросить состояние кнопок
+                checkBtn.style.display = 'block';
+                nextTaskBtn.style.display = 'none';
+                showResultsBtn.style.display = 'none';
+                
+                // Если задание уже проверено, показать результат
+                if (this.taskResults[taskNumber] !== undefined) {
+                    checkBtn.style.display = 'none';
+                    if (taskNumber < this.totalTasks) {
+                        nextTaskBtn.style.display = 'block';
+                    } else {
+                        showResultsBtn.style.display = 'block';
+                    }
+                    
+                    // Показать обратную связь
+                    this.showTaskFeedback(taskNumber);
+                }
+            }
+
+            showNextTask() {
+                if (this.currentTask < this.totalTasks) {
+                    this.showTask(this.currentTask + 1);
+                } else {
+                    this.navigateToStage(4);
+                }
+            }
+
+            checkCurrentTask() {
+                const taskId = this.currentTask;
+                const userAnswer = this.taskResults[taskId];
+                const correctAnswer = this.correctAnswers[taskId];
+                
+                let isCorrect = false;
+                
+                // Проверка в зависимости от типа задания
+                switch(taskId) {
+                    case 1: // Одиночный выбор
+                    case 2: // Множественный выбор
+                    case 3: // Сопоставление
+                    case 4: // Упорядочивание
+                        isCorrect = JSON.stringify(userAnswer) === JSON.stringify(correctAnswer);
+                        break;
+                        
+                    case 5: // Заполнение пропусков
+                        if (userAnswer && userAnswer[0] && userAnswer[1]) {
+                            const blank1Correct = correctAnswer[0].some(ans => 
+                                userAnswer[0][0].toLowerCase().includes(ans.toLowerCase())
+                            );
+                            const blank2Correct = correctAnswer[1].some(ans => 
+                                userAnswer[1][0].toLowerCase().includes(ans.toLowerCase())
+                            );
+                            isCorrect = blank1Correct && blank2Correct;
+                        }
+                        break;
+                        
+                    case 6: // Классификация
+                        if (userAnswer) {
+                            const userRisk = userAnswer[0] || [];
+                            const userPrevention = userAnswer[1] || [];
+                            const correctRisk = correctAnswer[0];
+                            const correctPrevention = correctAnswer[1];
+                            
+                            const riskCorrect = JSON.stringify(userRisk.sort()) === JSON.stringify(correctRisk.sort());
+                            const preventionCorrect = JSON.stringify(userPrevention.sort()) === JSON.stringify(correctPrevention.sort());
+                            isCorrect = riskCorrect && preventionCorrect;
+                        }
+                        break;
+                }
+                
+                // Обновить счет
+                if (isCorrect) {
+                    this.playerScore += Math.round(100 / this.totalTasks);
+                }
+                
+                // Показать обратную связь
+                this.showTaskFeedback(taskId, isCorrect);
+                
+                // Обновить навигацию
+                this.updateTaskNavigation(taskId);
+                
+                this.saveProgress();
+            }
+
+            showTaskFeedback(taskId, isCorrect) {
+                const feedbackElement = document.getElementById(`feedback${taskId}`);
+                if (!feedbackElement) return;
+                
+                if (isCorrect === undefined) {
+                    // Если isCorrect не передан, используем сохраненный результат
+                    const userAnswer = this.taskResults[taskId];
+                    const correctAnswer = this.correctAnswers[taskId];
+                    isCorrect = this.checkAnswerCorrectness(taskId, userAnswer, correctAnswer);
+                }
+                
+                if (isCorrect) {
+                    feedbackElement.textContent = this.getCorrectFeedback(taskId);
+                    feedbackElement.className = 'task-feedback correct';
+                } else {
+                    feedbackElement.textContent = this.getIncorrectFeedback(taskId);
+                    feedbackElement.className = 'task-feedback incorrect';
+                }
+                
+                feedbackElement.style.display = 'block';
+            }
+
+            checkAnswerCorrectness(taskId, userAnswer, correctAnswer) {
+                switch(taskId) {
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                        return JSON.stringify(userAnswer) === JSON.stringify(correctAnswer);
+                    case 5:
+                        if (userAnswer && userAnswer[0] && userAnswer[1]) {
+                            const blank1Correct = correctAnswer[0].some(ans => 
+                                userAnswer[0][0].toLowerCase().includes(ans.toLowerCase())
+                            );
+                            const blank2Correct = correctAnswer[1].some(ans => 
+                                userAnswer[1][0].toLowerCase().includes(ans.toLowerCase())
+                            );
+                            return blank1Correct && blank2Correct;
+                        }
+                        return false;
+                    case 6:
+                        if (userAnswer) {
+                            const userRisk = userAnswer[0] || [];
+                            const userPrevention = userAnswer[1] || [];
+                            const correctRisk = correctAnswer[0];
+                            const correctPrevention = correctAnswer[1];
+                            
+                            const riskCorrect = JSON.stringify(userRisk.sort()) === JSON.stringify(correctRisk.sort());
+                            const preventionCorrect = JSON.stringify(userPrevention.sort()) === JSON.stringify(correctPrevention.sort());
+                            return riskCorrect && preventionCorrect;
+                        }
+                        return false;
+                    default:
+                        return false;
+                }
+            }
+
+            getCorrectFeedback(taskId) {
+                const feedbacks = {
+                    1: "Верно! Действительно, на НИЗ приходится около 71% всех смертей в мире.",
+                    2: "Правильно! Инфаркт, диабет и рак легких - это НИЗ, а грипп - инфекционное заболевание.",
+                    3: "Отлично! Вы правильно установили соответствия между заболеваниями и мерами профилактики.",
+                    4: "Верно! Именно в такой последовательности формируются здоровые привычки.",
+                    5: "Правильно! ВОЗ рекомендует 150 минут активности в неделю и не более 5 грамм соли в день.",
+                    6: "Отлично! Вы правильно классифицировали факторы риска и меры профилактики."
+                };
+                
+                return feedbacks[taskId] || "Правильно!";
+            }
+
+            getIncorrectFeedback(taskId) {
+                const feedbacks = {
+                    1: "Неверно. На НИЗ приходится около 71% всех смертей в мире (данные ВОЗ).",
+                    2: "Не совсем верно. Грипп - это инфекционное заболевание, а не НИЗ.",
+                    3: "Есть ошибки в сопоставлении. Сердечно-сосудистые заболевания предотвращает физическая активность, диабет - снижение соли, рак легких - отказ от курения.",
+                    4: "Порядок не совсем верный. Правильная последовательность: осознание → цели → привычки → мониторинг.",
+                    5: "Есть ошибки. ВОЗ рекомендует 150 минут активности в неделю и не более 5 грамм соли в день.",
+                    6: "Есть ошибки в классификации. Курение и алкоголь - факторы риска, а физические нагрузки и питание - меры профилактики."
+                };
+                
+                return feedbacks[taskId] || "Есть ошибки. Попробуйте еще раз.";
+            }
+
+            calculateFinalScore() {
+                // Подсчет правильных ответов
+                let correctCount = 0;
+                
+                for (let i = 1; i <= this.totalTasks; i++) {
+                    if (this.taskResults[i] && this.checkAnswerCorrectness(i, this.taskResults[i], this.correctAnswers[i])) {
+                        correctCount++;
+                    }
+                }
+                
+                const percentage = Math.round((correctCount / this.totalTasks) * 100);
+                
+                // Обновление отображения результата
+                const finalScoreElement = document.getElementById('finalScore');
+                const progressTextElement = document.getElementById('progressText');
+                
+                if (finalScoreElement) finalScoreElement.textContent = `${percentage}%`;
+                if (progressTextElement) progressTextElement.textContent = `${percentage}%`;
+                
+                // Анимация прогресс-круга
+                const circle = document.getElementById('progressCircle');
+                if (circle) {
+                    const circumference = 2 * Math.PI * 65;
+                    const offset = circumference - (percentage / 100) * circumference;
+                    circle.style.strokeDashoffset = offset;
+                }
+                
+                // Сообщение в зависимости от результата
+                const messageElement = document.getElementById('resultMessage');
+                if (messageElement) {
+                    if (percentage >= 80) {
+                        messageElement.textContent = "Отличный результат! Вы хорошо усвоили материал о профилактике НИЗ.";
+                    } else if (percentage >= 60) {
+                        messageElement.textContent = "Хороший результат! Вы усвоили основные понятия о профилактике НИЗ.";
+                    } else {
+                        messageElement.textContent = "Есть над чем поработать. Рекомендуем повторить материал о профилактике НИЗ.";
+                    }
+                }
+            }
+
+            restartLesson() {
+                // Сброс прогресса
+                this.resetProgress();
+                
+                // Перезапуск таймера
+                this.timerValue = 600;
+                this.updateTimerDisplay();
+                this.startTimer();
+                
+                // Переход к первому этапу
+                this.navigateToStage(1);
+                
+                // Сброс состояния заданий
+                this.restoreTaskStates();
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            window.lesson = new InteractiveLesson();
+        });
+    </script>
+</body>
+</html>
